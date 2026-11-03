@@ -70,7 +70,7 @@ function TermsDialog() {
 const faqs = [
   { q: "Como solicito um orçamento?", a: "Basta entrar em contato pelo WhatsApp ou e-mail descrevendo o seu equipamento e o objetivo desejado. A nossa equipe retorna com uma proposta detalhada, sem custo e sem compromisso." },
   { q: "A avaliação técnica tem algum custo?", a: "Não. A avaliação do equipamento e a apresentação da proposta são gratuitas. Nenhum procedimento é iniciado sem a sua aprovação prévia." },
-  { q: "Onde a Mendex Tech está localizada?", a: "Estamos na Rua Santos Dumont, 653, em Ponta Grossa - PR, com laboratório próprio. O atendimento presencial acontece mediante agendamento prévio, garantindo tempo dedicado a cada equipamento." },
+  { q: "Onde a Mendex Tech está localizada?", a: "Estamos na Rua Santos Dumont, 653, em Ponta Grossa - PR, com laboratório próprio. O atendimento é sem agendamento: é só chegar e conversar com a nossa equipe sobre o seu equipamento." },
   { q: "Qual é a garantia oferecida?", a: "Todos os componentes instalados e serviços executados contam com garantia formal de no mínimo 90 dias, com registro documentado do atendimento." },
   { q: "Qual é o prazo de entrega?", a: "A maior parte dos projetos de upgrade, montagem e otimização é concluída entre 24 e 72 horas, conforme a disponibilidade dos componentes. O prazo é sempre informado na proposta." },
   { q: "Quais equipamentos a empresa atende?", a: "Atuamos com desktops e notebooks de uso pessoal, profissional e corporativo, incluindo estações de trabalho e computadores de alto desempenho." },
@@ -257,7 +257,7 @@ function FloatingWhatsapp() {
 
 
 const pillars = [
-  { icon: MapPin, title: "Atendimento em Ponta Grossa", desc: "Empresa local, com CNPJ ativo e endereço fixo em Ponta Grossa - PR. Atendimento presencial mediante agendamento." },
+  { icon: MapPin, title: "Atendimento em Ponta Grossa", desc: "Empresa local, com CNPJ ativo e endereço fixo em Ponta Grossa - PR. É só chegar: não é preciso agendar para falar com a equipe." },
   { icon: Microscope, title: "Laboratório próprio", desc: "Ambiente dedicado ao trabalho com hardware, com bancadas antiestáticas e controle de processo em cada etapa." },
   { icon: Gauge, title: "Equipamentos profissionais", desc: "Instrumentação adequada para medição, testes de estabilidade e validação de desempenho antes da entrega." },
   { icon: Users, title: "Equipe especializada", desc: "Profissionais dedicados exclusivamente a soluções em hardware, com metodologia padronizada e registro técnico." },
@@ -709,8 +709,8 @@ function Landing() {
                 Fale com a Mendex Tech
               </h2>
               <p className="mt-5 text-base leading-relaxed text-muted-foreground">
-                Atendimento presencial mediante agendamento prévio. Entre em contato para conversar com a nossa
-                equipe sobre o seu equipamento ou sobre o parque de máquinas da sua empresa.
+                É só chegar: o atendimento é sem agendamento. Fale com a nossa equipe sobre o seu equipamento
+                ou sobre o parque de máquinas da sua empresa.
               </p>
               <QuietCta label="Pedir orçamento grátis" className="mt-8" tag="whatsapp-contato" />
             </div>
@@ -725,7 +725,7 @@ function Landing() {
                 <MapPin className="h-4.5 w-4.5 text-brand" />
                 <p className="mt-4 text-xs font-medium uppercase tracking-wide text-muted-foreground">Endereço</p>
                 <p className="mt-1.5 text-sm font-semibold">Rua Santos Dumont, 653</p>
-                <p className="mt-1 text-xs text-muted-foreground">Ponta Grossa - PR · atendimento com agendamento prévio</p>
+                <p className="mt-1 text-xs text-muted-foreground">Ponta Grossa - PR · é só chegar, sem agendamento</p>
               </div>
               <div className="bg-background p-7">
                 <Phone className="h-4.5 w-4.5 text-brand" />
@@ -789,7 +789,7 @@ function Landing() {
               <ul className="mt-4 space-y-2.5 text-sm text-muted-foreground">
                 <li className="flex items-start gap-2"><Clock className="mt-0.5 h-4 w-4 shrink-0 text-brand" /> Segunda a sexta · 09h às 23h</li>
                 <li className="flex items-start gap-2"><Clock className="mt-0.5 h-4 w-4 shrink-0 text-brand" /> Sábado e domingo · 10h às 18h</li>
-                <li className="text-xs">Atendimento presencial mediante agendamento.</li>
+                <li className="text-xs">Atendimento sem agendamento — é só chegar.</li>
               </ul>
             </div>
           </div>
