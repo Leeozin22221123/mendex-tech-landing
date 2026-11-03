@@ -30,7 +30,7 @@ function PrivacyPolicyDialog() {
           <DialogDescription>Última atualização: {new Date().toLocaleDateString("pt-BR")}</DialogDescription>
         </DialogHeader>
         <div className="space-y-4 text-sm leading-relaxed text-muted-foreground">
-          <p>A Mendex Tech (CNPJ 66.781.369/0001-97), com sede em Ponta Grossa - PR, Brasil, é a controladora dos dados pessoais tratados neste site, em conformidade com a LGPD (Lei nº 13.709/2018) e com os princípios do GDPR (Regulamento UE 2016/679) quando aplicável.</p>
+          <p>A Mendex Tech (CNPJ 66.781.369/0001-97), com sede na Rua Santos Dumont, 653, Ponta Grossa - PR, Brasil, é a controladora dos dados pessoais tratados neste site, em conformidade com a LGPD (Lei nº 13.709/2018) e com os princípios do GDPR (Regulamento UE 2016/679) quando aplicável.</p>
           <p><strong className="text-foreground">Dados coletados:</strong> nome, telefone, e-mail e descrição do equipamento, informados voluntariamente por você ao entrar em contato via WhatsApp ou e-mail.</p>
           <p><strong className="text-foreground">Base legal:</strong> execução de procedimentos pré-contratuais e legítimo interesse de comunicação comercial relacionada ao contato realizado.</p>
           <p><strong className="text-foreground">Finalidade:</strong> uso exclusivo para contato comercial, elaboração de proposta e acompanhamento do atendimento.</p>
@@ -54,7 +54,7 @@ function TermsDialog() {
           <DialogDescription>Última atualização: {new Date().toLocaleDateString("pt-BR")}</DialogDescription>
         </DialogHeader>
         <div className="space-y-4 text-sm leading-relaxed text-muted-foreground">
-          <p><strong className="text-foreground">Identificação:</strong> Mendex Tech, CNPJ 66.781.369/0001-97, sediada em Ponta Grossa - PR, Brasil. Contato: <a href="mailto:contato@mendextech.com.br" className="text-brand underline">contato@mendextech.com.br</a> · WhatsApp +55 42 99960-9468.</p>
+          <p><strong className="text-foreground">Identificação:</strong> Mendex Tech, CNPJ 66.781.369/0001-97, sediada na Rua Santos Dumont, 653, Ponta Grossa - PR, Brasil. Contato: <a href="mailto:contato@mendextech.com.br" className="text-brand underline">contato@mendextech.com.br</a> · WhatsApp +55 42 99960-9468.</p>
           <p><strong className="text-foreground">Especialidades:</strong> montagem de computadores sob medida, upgrade de hardware (armazenamento e memória), instalação e substituição de componentes e otimização de desempenho em desktops e notebooks.</p>
           <p><strong className="text-foreground">Proposta comercial:</strong> a avaliação técnica é gratuita e sem compromisso. Nenhum procedimento é executado sem aprovação prévia da proposta pelo cliente.</p>
           <p><strong className="text-foreground">Preços e pagamento:</strong> todos os valores são informados em Reais (BRL) antes da execução. Pagamento via Pix, cartão ou dinheiro, conforme combinado no atendimento.</p>
@@ -70,7 +70,7 @@ function TermsDialog() {
 const faqs = [
   { q: "Como solicito um orçamento?", a: "Basta entrar em contato pelo WhatsApp ou e-mail descrevendo o seu equipamento e o objetivo desejado. A nossa equipe retorna com uma proposta detalhada, sem custo e sem compromisso." },
   { q: "A avaliação técnica tem algum custo?", a: "Não. A avaliação do equipamento e a apresentação da proposta são gratuitas. Nenhum procedimento é iniciado sem a sua aprovação prévia." },
-  { q: "Onde a Mendex Tech está localizada?", a: "Somos uma empresa local, com laboratório próprio em Ponta Grossa - PR. O atendimento presencial acontece mediante agendamento prévio, garantindo tempo dedicado a cada equipamento." },
+  { q: "Onde a Mendex Tech está localizada?", a: "Estamos na Rua Santos Dumont, 653, em Ponta Grossa - PR, com laboratório próprio. O atendimento presencial acontece mediante agendamento prévio, garantindo tempo dedicado a cada equipamento." },
   { q: "Qual é a garantia oferecida?", a: "Todos os componentes instalados e serviços executados contam com garantia formal de no mínimo 90 dias, com registro documentado do atendimento." },
   { q: "Qual é o prazo de entrega?", a: "A maior parte dos projetos de upgrade, montagem e otimização é concluída entre 24 e 72 horas, conforme a disponibilidade dos componentes. O prazo é sempre informado na proposta." },
   { q: "Quais equipamentos a empresa atende?", a: "Atuamos com desktops e notebooks de uso pessoal, profissional e corporativo, incluindo estações de trabalho e computadores de alto desempenho." },
@@ -92,6 +92,7 @@ const localBusinessSchema = {
   priceRange: "$$",
   address: {
     "@type": "PostalAddress",
+    streetAddress: "Rua Santos Dumont, 653",
     addressLocality: "Ponta Grossa",
     addressRegion: "PR",
     addressCountry: "BR",
@@ -723,8 +724,8 @@ function Landing() {
               <div className="bg-background p-7">
                 <MapPin className="h-4.5 w-4.5 text-brand" />
                 <p className="mt-4 text-xs font-medium uppercase tracking-wide text-muted-foreground">Endereço</p>
-                <p className="mt-1.5 text-sm font-semibold">Ponta Grossa - PR</p>
-                <p className="mt-1 text-xs text-muted-foreground">Atendimento com agendamento prévio</p>
+                <p className="mt-1.5 text-sm font-semibold">Rua Santos Dumont, 653</p>
+                <p className="mt-1 text-xs text-muted-foreground">Ponta Grossa - PR · atendimento com agendamento prévio</p>
               </div>
               <div className="bg-background p-7">
                 <Phone className="h-4.5 w-4.5 text-brand" />
@@ -772,7 +773,7 @@ function Landing() {
             <div>
               <p className="text-xs font-medium uppercase tracking-[0.18em] text-foreground">Contato</p>
               <ul className="mt-4 space-y-2.5 text-sm text-muted-foreground">
-                <li className="flex items-start gap-2"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand" /> Ponta Grossa - PR, Brasil</li>
+                <li className="flex items-start gap-2"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand" /> Rua Santos Dumont, 653<br />Ponta Grossa - PR, Brasil</li>
                 <li className="flex items-start gap-2">
                   <MessageCircle className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
                   <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" data-cta="whatsapp-footer" className="transition hover:text-brand">+55 42 99960-9468</a>
