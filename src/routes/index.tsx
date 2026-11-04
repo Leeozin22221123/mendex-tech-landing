@@ -745,6 +745,32 @@ function Landing() {
               </div>
             </div>
           </div>
+
+          <div className="mt-12">
+            <h3 className="mb-4 text-center text-lg font-semibold">Onde estamos</h3>
+            <div className="relative overflow-hidden rounded-xl border border-border">
+              <iframe
+                title="Mapa da localização da Mendex Tech - Rua Santos Dumont, 653, Ponta Grossa - PR"
+                src="https://maps.google.com/maps?q=Rua+Santos+Dumont,+653,+Ponta+Grossa,+PR&z=17&output=embed"
+                width="100%"
+                height="320"
+                style={{ border: 0 }}
+                allowFullScreen
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                className="block bg-surface"
+              />
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=Rua+Santos+Dumont,+653,+Ponta+Grossa,+PR"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-cta="maps-link"
+                className="absolute bottom-3 right-3 rounded-lg border border-border bg-surface px-3 py-1.5 text-xs font-semibold text-foreground shadow-card transition hover:bg-surface-elevated"
+              >
+                Ver no Google Maps
+              </a>
+            </div>
+          </div>
         </div>
       </section>
 
