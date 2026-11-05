@@ -86,7 +86,7 @@ const localBusinessSchema = {
   description:
     "Empresa especializada em tecnologia para computadores e notebooks em Ponta Grossa - PR. Upgrade de SSD, expansão de memória RAM, montagem de computadores, diagnóstico de hardware e otimização de performance.",
   url: SITE_URL,
-  telephone: "+554299609468",
+  telephone: "+5542999609468",
   email: "contato@mendextech.com.br",
   image: `${SITE_URL}/og-image.jpg`,
   priceRange: "$$",
