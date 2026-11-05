@@ -99,8 +99,7 @@ const localBusinessSchema = {
   },
   areaServed: { "@type": "City", name: "Ponta Grossa" },
   openingHoursSpecification: [
-    { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "09:00", closes: "23:00" },
-    { "@type": "OpeningHoursSpecification", dayOfWeek: ["Saturday", "Sunday"], opens: "10:00", closes: "18:00" },
+    { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "09:00", closes: "17:00" },
   ],
   makesOffer: [
     "Upgrade de SSD", "Expansão de Memória RAM", "Montagem de Computadores",
@@ -733,7 +732,7 @@ function Landing() {
                 <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" data-cta="whatsapp-card" className="mt-1.5 block text-sm font-semibold transition hover:text-brand">
                   +55 42 99960-9468
                 </a>
-                <p className="mt-1 text-xs text-muted-foreground">Seg–Sex 09h–23h · Sáb–Dom 10h–18h</p>
+                <p className="mt-1 text-xs text-muted-foreground">Segunda a sexta · 09h às 17h</p>
               </div>
               <div className="bg-background p-7">
                 <Mail className="h-4.5 w-4.5 text-brand" />
@@ -813,8 +812,7 @@ function Landing() {
             <div>
               <p className="text-xs font-medium uppercase tracking-[0.18em] text-foreground">Horário de funcionamento</p>
               <ul className="mt-4 space-y-2.5 text-sm text-muted-foreground">
-                <li className="flex items-start gap-2"><Clock className="mt-0.5 h-4 w-4 shrink-0 text-brand" /> Segunda a sexta · 09h às 23h</li>
-                <li className="flex items-start gap-2"><Clock className="mt-0.5 h-4 w-4 shrink-0 text-brand" /> Sábado e domingo · 10h às 18h</li>
+                <li className="flex items-start gap-2"><Clock className="mt-0.5 h-4 w-4 shrink-0 text-brand" /> Segunda a sexta · 09h às 17h</li>
                 <li className="text-xs">Atendimento sem agendamento — é só chegar.</li>
               </ul>
             </div>
