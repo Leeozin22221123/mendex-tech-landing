@@ -18,7 +18,9 @@ import {
 
 const WHATSAPP_PHONE = "5542999609468";
 const buildWhatsAppUrl = (msg: string) => `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(msg)}`;
-const WHATSAPP_URL = buildWhatsAppUrl("Olá, vim do Google e gostaria de um atendimento especializado.");
+const WHATSAPP_GREETING = "Olá, vim do Google e gostaria de um atendimento especializado.";
+const WHATSAPP_URL = buildWhatsAppUrl(WHATSAPP_GREETING);
+const withService = (service: string) => `${WHATSAPP_GREETING} ${service}`;
 
 function PrivacyPolicyDialog() {
   return (
@@ -204,11 +206,11 @@ function OnlineNow() {
 }
 
 const quickReplies = [
-  { label: "Upgrade de SSD", msg: "Olá, vim do Google e gostaria de um atendimento especializado." },
-  { label: "Mais memória RAM", msg: "Olá, vim do Google e gostaria de um atendimento especializado." },
-  { label: "Montar um PC", msg: "Olá, vim do Google e gostaria de um atendimento especializado." },
-  { label: "Limpeza técnica", msg: "Olá, vim do Google e gostaria de um atendimento especializado." },
-  { label: "Não sei o que preciso", msg: "Olá, vim do Google e gostaria de um atendimento especializado." },
+  { label: "Upgrade de SSD", msg: withService("Tenho interesse em upgrade de SSD.") },
+  { label: "Mais memória RAM", msg: withService("Tenho interesse em aumentar a memória RAM.") },
+  { label: "Montar um PC", msg: withService("Tenho interesse em montar um PC.") },
+  { label: "Limpeza técnica", msg: withService("Tenho interesse em limpeza técnica do meu equipamento.") },
+  { label: "Não sei o que preciso", msg: withService("Não sei exatamente o que preciso e gostaria de orientação.") },
 ];
 
 function QuickReplies() {
@@ -274,14 +276,14 @@ const structure = [
 ];
 
 const specialties = [
-  { icon: HardDrive, title: "Upgrade de SSD", desc: "Migração para armazenamento em estado sólido, com transferência de dados e ganho expressivo em tempo de resposta do sistema.", msg: "Olá, vim do Google e gostaria de um atendimento especializado." },
-  { icon: MemoryStick, title: "Expansão de memória RAM", desc: "Ampliação de memória com módulos compatíveis e homologados, elevando a capacidade de multitarefa do equipamento.", msg: "Olá, vim do Google e gostaria de um atendimento especializado." },
-  { icon: Gamepad2, title: "Montagem de computadores", desc: "Projetos sob medida para uso profissional, criativo e de alto desempenho, com seleção de componentes, cabeamento organizado e validação completa.", msg: "Olá, vim do Google e gostaria de um atendimento especializado." },
-  { icon: Microscope, title: "Diagnóstico de hardware", desc: "Análise detalhada de cada componente em laboratório, com relatório técnico e proposta apresentados antes de qualquer intervenção.", msg: "Olá, vim do Google e gostaria de um atendimento especializado." },
-  { icon: Sparkles, title: "Limpeza técnica", desc: "Procedimento completo de higienização interna e reaplicação de compostos térmicos, com foco em estabilidade e vida útil dos componentes.", msg: "Olá, vim do Google e gostaria de um atendimento especializado." },
-  { icon: Laptop, title: "Substituição de componentes", desc: "Troca de telas, baterias, teclados, fontes e demais módulos, com peças de procedência comprovada e garantia formal.", msg: "Olá, vim do Google e gostaria de um atendimento especializado." },
-  { icon: Gauge, title: "Otimização de performance", desc: "Ajuste de configuração, gestão térmica e refinamento de hardware para que o equipamento opere no seu melhor rendimento.", msg: "Olá, vim do Google e gostaria de um atendimento especializado." },
-  { icon: Building2, title: "Soluções em hardware corporativo", desc: "Padronização, upgrades planejados e acompanhamento do parque de equipamentos de empresas de Ponta Grossa e região.", msg: "Olá, vim do Google e gostaria de um atendimento especializado." },
+  { icon: HardDrive, title: "Upgrade de SSD", desc: "Migração para armazenamento em estado sólido, com transferência de dados e ganho expressivo em tempo de resposta do sistema.", msg: withService("Tenho interesse em upgrade de SSD.") },
+  { icon: MemoryStick, title: "Expansão de memória RAM", desc: "Ampliação de memória com módulos compatíveis e homologados, elevando a capacidade de multitarefa do equipamento.", msg: withService("Tenho interesse em ampliar a memória RAM.") },
+  { icon: Gamepad2, title: "Montagem de computadores", desc: "Projetos sob medida para uso profissional, criativo e de alto desempenho, com seleção de componentes, cabeamento organizado e validação completa.", msg: withService("Tenho interesse em montar um computador sob medida.") },
+  { icon: Microscope, title: "Diagnóstico de hardware", desc: "Análise detalhada de cada componente em laboratório, com relatório técnico e proposta apresentados antes de qualquer intervenção.", msg: withService("Tenho interesse em um diagnóstico de hardware do meu equipamento.") },
+  { icon: Sparkles, title: "Limpeza técnica", desc: "Procedimento completo de higienização interna e reaplicação de compostos térmicos, com foco em estabilidade e vida útil dos componentes.", msg: withService("Tenho interesse em limpeza técnica do meu equipamento.") },
+  { icon: Laptop, title: "Substituição de componentes", desc: "Troca de telas, baterias, teclados, fontes e demais módulos, com peças de procedência comprovada e garantia formal.", msg: withService("Tenho interesse em substituir componentes do meu equipamento.") },
+  { icon: Gauge, title: "Otimização de performance", desc: "Ajuste de configuração, gestão térmica e refinamento de hardware para que o equipamento opere no seu melhor rendimento.", msg: withService("Tenho interesse em otimizar o desempenho do meu equipamento.") },
+  { icon: Building2, title: "Soluções em hardware corporativo", desc: "Padronização, upgrades planejados e acompanhamento do parque de equipamentos de empresas de Ponta Grossa e região.", msg: withService("Tenho interesse em soluções de hardware para a minha empresa.") },
 ];
 
 const trustBadges = [
@@ -775,7 +777,7 @@ function Landing() {
 
       {/* Rodapé */}
       <footer className="border-t border-border bg-surface/50">
-        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+        <div className="mx-auto max-w-6xl px-4 pt-14 pb-32 sm:px-6 sm:pb-28">
           <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
             <div>
               <MendexLogo />
