@@ -2,8 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import {
   Cpu, MessageCircle, ShieldCheck, Star, MapPin, Clock, ArrowRight,
-  Laptop, CircuitBoard, Microscope, Layers, Gauge, Users,
-  Building2, BadgeCheck, Mail, Phone, HardDrive, Sparkles,
+  Laptop, Gamepad2, CircuitBoard, Microscope, Layers, Gauge, Users,
+  Building2, BadgeCheck, Mail, Phone, HardDrive, MemoryStick, Sparkles,
 } from "lucide-react";
 import heroImg from "@/assets/hero-bench.jpg";
 import labImg from "@/assets/lab-interior.jpg";
@@ -18,7 +18,7 @@ import {
 
 const WHATSAPP_PHONE = "5542999609468";
 const buildWhatsAppUrl = (msg: string) => `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(msg)}`;
-const WHATSAPP_GREETING = "Olá! Encontrei a Mendex Tech pelo site e gostaria de solicitar um orçamento.";
+const WHATSAPP_GREETING = "Olá, vim do Google e gostaria de um atendimento especializado.";
 const WHATSAPP_URL = buildWhatsAppUrl(WHATSAPP_GREETING);
 const withService = (service: string) => `${WHATSAPP_GREETING} ${service}`;
 
@@ -57,7 +57,7 @@ function TermsDialog() {
         </DialogHeader>
         <div className="space-y-4 text-sm leading-relaxed text-muted-foreground">
           <p><strong className="text-foreground">Identificação:</strong> Mendex Tech, CNPJ 66.781.369/0001-97, sediada na Rua Santos Dumont, 653, Ponta Grossa - PR, Brasil. Contato: <a href="mailto:contato@mendextech.com.br" className="text-brand underline">contato@mendextech.com.br</a> · WhatsApp +55 42 99960-9468.</p>
-          <p><strong className="text-foreground">Especialidades:</strong> assistência técnica de computadores e notebooks, manutenção preventiva, diagnóstico e reparo de hardware, upgrade de SSD e memória RAM e formatação e instalação de sistemas.</p>
+          <p><strong className="text-foreground">Especialidades:</strong> montagem de computadores sob medida, upgrade de hardware (armazenamento e memória), instalação e substituição de componentes e otimização de desempenho em desktops e notebooks.</p>
           <p><strong className="text-foreground">Proposta comercial:</strong> a avaliação técnica é gratuita e sem compromisso. Nenhum procedimento é executado sem aprovação prévia da proposta pelo cliente.</p>
           <p><strong className="text-foreground">Preços e pagamento:</strong> todos os valores são informados em Reais (BRL) antes da execução. Pagamento via Pix, cartão ou dinheiro, conforme combinado no atendimento.</p>
           <p><strong className="text-foreground">Garantia:</strong> componentes e serviços possuem garantia mínima de 90 dias, conforme o Código de Defesa do Consumidor (Lei nº 8.078/1990).</p>
@@ -86,7 +86,7 @@ const localBusinessSchema = {
   "@type": "LocalBusiness",
   name: "Mendex Tech",
   description:
-    "Assistência técnica especializada em computadores e notebooks em Ponta Grossa - PR. Manutenção, diagnóstico e reparo de hardware, upgrade de SSD e memória RAM, limpeza interna e formatação.",
+    "Empresa especializada em tecnologia para computadores e notebooks em Ponta Grossa - PR. Upgrade de SSD, expansão de memória RAM, montagem de computadores, diagnóstico de hardware e otimização de performance.",
   url: SITE_URL,
   telephone: "+5542999609468",
   email: "contato@mendextech.com.br",
@@ -104,9 +104,9 @@ const localBusinessSchema = {
     { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "09:00", closes: "17:00" },
   ],
   makesOffer: [
-    "Assistência Técnica para Computadores", "Assistência Técnica para Notebooks",
-    "Limpeza Interna e Manutenção Preventiva", "Diagnóstico e Reparo de Hardware",
-    "Upgrade de SSD e Memória RAM", "Formatação e Instalação de Sistemas",
+    "Upgrade de SSD", "Expansão de Memória RAM", "Montagem de Computadores",
+    "Diagnóstico de Hardware", "Limpeza Técnica", "Substituição de Componentes",
+    "Otimização de Performance", "Soluções em Hardware",
   ].map((s) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s } })),
 };
 
@@ -123,11 +123,11 @@ const faqSchema = {
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Mendex Tech | Assistência Técnica de Computadores e Notebooks em Ponta Grossa - PR" },
-      { name: "description", content: "Assistência técnica especializada em computadores e notebooks em Ponta Grossa. Manutenção, diagnóstico, reparo de hardware, upgrade de SSD e memória RAM e formatação. Laboratório próprio e garantia formal." },
-      { name: "keywords", content: "assistência técnica de informática ponta grossa, conserto de computadores ponta grossa, conserto de notebooks ponta grossa, manutenção de computadores e notebooks, reparo de hardware ponta grossa, upgrade ssd ponta grossa, formatação de computadores, mendex tech" },
-      { property: "og:title", content: "Mendex Tech | Assistência Técnica de Computadores e Notebooks em Ponta Grossa - PR" },
-      { property: "og:description", content: "Manutenção, diagnóstico e reparos com atendimento profissional, transparência e qualidade. Laboratório próprio em Ponta Grossa e garantia formal." },
+      { title: "Mendex Tech | Soluções em Hardware em Ponta Grossa - PR" },
+      { name: "description", content: "Empresa especializada em computadores e notebooks em Ponta Grossa. Upgrade de SSD, memória RAM, montagem de computadores e otimização de performance. Laboratório próprio e garantia formal." },
+      { name: "keywords", content: "mendex tech, empresa de tecnologia ponta grossa, upgrade ssd ponta grossa, memória ram ponta grossa, montagem de computadores ponta grossa, diagnóstico de hardware, otimização de performance, notebooks ponta grossa, laboratório de hardware paraná" },
+      { property: "og:title", content: "Mendex Tech | Soluções em Hardware em Ponta Grossa - PR" },
+      { property: "og:description", content: "Tecnologia, desempenho e confiança para computadores e notebooks. Laboratório próprio em Ponta Grossa, equipe especializada e garantia formal." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: SITE_URL },
       { property: "og:locale", content: "pt_BR" },
@@ -167,7 +167,7 @@ function trackWhatsApp(tag: string) {
 }
 
 function QuietCta({
-  label = "Solicitar orçamento pelo WhatsApp",
+  label = "Pedir orçamento no WhatsApp",
   href = WHATSAPP_URL,
   variant = "solid",
   className = "",
@@ -206,10 +206,10 @@ function OnlineNow() {
 }
 
 const quickReplies = [
-  { label: "Notebook com problema", msg: withService("Preciso de assistência técnica para o meu notebook.") },
-  { label: "Computador lento", msg: withService("Meu computador está lento e preciso de ajuda.") },
-  { label: "Upgrade de SSD/RAM", msg: withService("Tenho interesse em upgrade de SSD e memória RAM.") },
-  { label: "Formatação", msg: withService("Tenho interesse em formatação e instalação de sistema.") },
+  { label: "Upgrade de SSD", msg: withService("Tenho interesse em upgrade de SSD.") },
+  { label: "Mais memória RAM", msg: withService("Tenho interesse em aumentar a memória RAM.") },
+  { label: "Montar um PC", msg: withService("Tenho interesse em montar um PC.") },
+  { label: "Limpeza técnica", msg: withService("Tenho interesse em limpeza técnica do meu equipamento.") },
   { label: "Não sei o que preciso", msg: withService("Não sei exatamente o que preciso e gostaria de orientação.") },
 ];
 
@@ -276,12 +276,14 @@ const structure = [
 ];
 
 const specialties = [
-  { icon: Laptop, title: "Assistência técnica para notebooks", desc: "Diagnóstico, manutenção e reparo de notebooks de todas as marcas, com relatório técnico e proposta antes de qualquer intervenção.", msg: withService("Preciso de assistência técnica para o meu notebook.") },
-  { icon: CircuitBoard, title: "Assistência técnica para computadores", desc: "Diagnóstico, manutenção e reparo de desktops em laboratório próprio, com componentes de procedência e garantia formal.", msg: withService("Preciso de assistência técnica para o meu computador.") },
-  { icon: Sparkles, title: "Limpeza interna e manutenção preventiva", desc: "Higienização interna completa e reaplicação de compostos térmicos, com foco em estabilidade e vida útil do equipamento.", msg: withService("Tenho interesse em limpeza interna e manutenção preventiva.") },
-  { icon: Microscope, title: "Diagnóstico e reparo de hardware", desc: "Análise detalhada de cada componente, com identificação da falha e reparo executado somente após a sua aprovação.", msg: withService("Preciso de diagnóstico e reparo de hardware.") },
-  { icon: HardDrive, title: "Upgrade de SSD e memória RAM", desc: "Migração para SSD e ampliação de memória com componentes homologados, para um equipamento muito mais rápido.", msg: withService("Tenho interesse em upgrade de SSD e memória RAM.") },
-  { icon: Layers, title: "Formatação e instalação de sistemas", desc: "Formatação completa, instalação de sistema operacional e programas essenciais, com orientação para backup dos seus arquivos.", msg: withService("Tenho interesse em formatação e instalação de sistema.") },
+  { icon: HardDrive, title: "Upgrade de SSD", desc: "Migração para armazenamento em estado sólido, com transferência de dados e ganho expressivo em tempo de resposta do sistema.", msg: withService("Tenho interesse em upgrade de SSD.") },
+  { icon: MemoryStick, title: "Expansão de memória RAM", desc: "Ampliação de memória com módulos compatíveis e homologados, elevando a capacidade de multitarefa do equipamento.", msg: withService("Tenho interesse em ampliar a memória RAM.") },
+  { icon: Gamepad2, title: "Montagem de computadores", desc: "Projetos sob medida para uso profissional, criativo e de alto desempenho, com seleção de componentes, cabeamento organizado e validação completa.", msg: withService("Tenho interesse em montar um computador sob medida.") },
+  { icon: Microscope, title: "Diagnóstico de hardware", desc: "Análise detalhada de cada componente em laboratório, com relatório técnico e proposta apresentados antes de qualquer intervenção.", msg: withService("Tenho interesse em um diagnóstico de hardware do meu equipamento.") },
+  { icon: Sparkles, title: "Limpeza técnica", desc: "Procedimento completo de higienização interna e reaplicação de compostos térmicos, com foco em estabilidade e vida útil dos componentes.", msg: withService("Tenho interesse em limpeza técnica do meu equipamento.") },
+  { icon: Laptop, title: "Substituição de componentes", desc: "Troca de telas, baterias, teclados, fontes e demais módulos, com peças de procedência comprovada e garantia formal.", msg: withService("Tenho interesse em substituir componentes do meu equipamento.") },
+  { icon: Gauge, title: "Otimização de performance", desc: "Ajuste de configuração, gestão térmica e refinamento de hardware para que o equipamento opere no seu melhor rendimento.", msg: withService("Tenho interesse em otimizar o desempenho do meu equipamento.") },
+  { icon: Building2, title: "Soluções em hardware corporativo", desc: "Padronização, upgrades planejados e acompanhamento do parque de equipamentos de empresas de Ponta Grossa e região.", msg: withService("Tenho interesse em soluções de hardware para a minha empresa.") },
 ];
 
 const trustBadges = [
@@ -291,8 +293,15 @@ const trustBadges = [
   { icon: BadgeCheck, label: "Orçamento gratuito", detail: "Sem compromisso" },
 ];
 
+const testimonials = [
+  { name: "Ricardo Almeida", role: "Designer · Ponta Grossa", text: "Atendimento formal do início ao fim. Recebi a proposta antes de qualquer procedimento e o equipamento voltou com desempenho muito superior." },
+  { name: "Juliana Martins", role: "Estudante de Medicina", text: "Empresa séria, com estrutura de verdade. Explicaram cada componente instalado e entregaram tudo documentado, dentro do prazo combinado." },
+  { name: "Carlos Eduardo", role: "Analista de TI · Cliente corporativo", text: "Padronizamos as máquinas da nossa equipe com a Mendex Tech. Processo organizado, prazos cumpridos e comunicação transparente." },
+];
+
+
 const metrics = [
-  { value: "Seg–Sex", label: "09h às 17h · é só chegar" },
+  { value: "+200", label: "Equipamentos atendidos" },
   { value: "90 dias", label: "Garantia formal mínima" },
   { value: "100%", label: "Avaliações sem custo" },
   { value: "PG-PR", label: "Laboratório próprio" },
@@ -321,7 +330,7 @@ function Landing() {
             className="inline-flex h-10 items-center gap-2 rounded-md bg-cta px-4 text-sm font-semibold text-cta-foreground shadow-cta transition hover:brightness-110"
           >
             <MessageCircle className="h-4 w-4" />
-            <span className="hidden sm:inline">Solicitar orçamento</span>
+            <span className="hidden sm:inline">Pedir orçamento grátis</span>
             <span className="sm:hidden">Orçamento</span>
           </a>
 
@@ -339,29 +348,24 @@ function Landing() {
               Ponta Grossa · Paraná
             </div>
             <h1 className="font-display text-4xl font-semibold leading-[1.08] sm:text-5xl lg:text-[3.4rem]">
-              Assistência técnica especializada em{" "}
-              <span className="text-gradient-brand">computadores e notebooks</span>{" "}
-              em Ponta Grossa
+              Tecnologia, desempenho e confiança para{" "}
+              <span className="text-gradient-brand">computadores e notebooks</span>
             </h1>
             <p className="mt-7 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-              Manutenção, diagnóstico e reparos com atendimento profissional, transparência e qualidade em
-              cada serviço.
+              A Mendex Tech é uma empresa especializada em tecnologia, sediada em Ponta Grossa - PR. Atuamos com
+              soluções em hardware para desktops e notebooks, em laboratório próprio, com equipe especializada e
+              processos documentados do primeiro contato à entrega.
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-3">
-              <QuietCta label="Solicitar orçamento pelo WhatsApp" tag="whatsapp-hero" className="animate-pulse-cta" />
+              <QuietCta label="Pedir orçamento grátis" tag="whatsapp-hero" className="animate-pulse-cta" />
+
+              <a
+                href="#empresa"
+                className="inline-flex h-12 items-center justify-center rounded-md border border-border px-6 text-sm font-medium text-foreground transition hover:border-brand/50 hover:bg-brand/5"
+              >
+                Conhecer a empresa
+              </a>
             </div>
-            <a
-              href="https://www.google.com/maps/search/?api=1&query=Rua+Santos+Dumont,+653,+Ponta+Grossa,+PR"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-6 inline-flex items-start gap-2 text-sm text-muted-foreground transition hover:text-brand"
-            >
-              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
-              <span>
-                <strong className="font-semibold text-foreground">Mendex Tech</strong> — Rua Santos Dumont, 653 — Ponta Grossa/PR
-                <span className="ml-1.5 underline underline-offset-2">Ver no Google Maps</span>
-              </span>
-            </a>
             <div className="mt-4"><OnlineNow /></div>
             <QuickReplies />
 
@@ -429,6 +433,9 @@ function Landing() {
               </div>
             ))}
           </div>
+          <div className="mt-10">
+            <QuietCta label="Pedir orçamento grátis" tag="whatsapp-diferenciais" />
+          </div>
         </div>
       </section>
 
@@ -457,8 +464,8 @@ function Landing() {
                 estabelecida, com CNPJ ativo, endereço fixo e laboratório próprio.
               </p>
               <p>
-                Nossa atuação é concentrada em computadores e notebooks: manutenção, diagnóstico, reparo e
-                upgrade de hardware. Cada equipamento recebido passa por um processo padronizado de avaliação,
+                Nossa atuação é concentrada em computadores e notebooks: projetos de montagem, evolução de
+                hardware e desempenho. Cada equipamento recebido passa por um processo padronizado de avaliação,
                 execução e validação, sempre com aprovação prévia do cliente.
               </p>
               <p>
@@ -598,10 +605,10 @@ function Landing() {
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="max-w-2xl">
             <span className="text-xs font-medium uppercase tracking-[0.22em] text-brand">Especialidades</span>
-            <h2 className="mt-4 font-display text-3xl font-semibold sm:text-4xl">Nossos serviços</h2>
+            <h2 className="mt-4 font-display text-3xl font-semibold sm:text-4xl">Soluções em hardware</h2>
             <p className="mt-4 text-muted-foreground">
-              Do diagnóstico ao reparo: conheça os principais serviços da Mendex Tech para computadores e
-              notebooks de clientes pessoais, profissionais e corporativos de Ponta Grossa e região.
+              Especialidades desenvolvidas ao longo da nossa atuação com desktops e notebooks, aplicadas a
+              clientes pessoais, profissionais e corporativos de Ponta Grossa e região.
             </p>
           </div>
 
@@ -632,27 +639,34 @@ function Landing() {
       {/* Avaliações */}
       <section className="relative py-20 sm:py-28">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="mx-auto max-w-2xl text-center">
+          <div className="max-w-2xl">
             <span className="text-xs font-medium uppercase tracking-[0.22em] text-brand">Avaliações</span>
-            <h2 className="mt-4 font-display text-3xl font-semibold sm:text-4xl">Avaliações reais no Google</h2>
+            <h2 className="mt-4 font-display text-3xl font-semibold sm:text-4xl">A confiança de quem já é cliente</h2>
             <p className="mt-4 text-muted-foreground">
-              A reputação da Mendex Tech é pública: confira as avaliações reais deixadas pelos nossos clientes
-              diretamente no perfil da empresa no Google.
+              Relatos de clientes pessoais, profissionais e corporativos atendidos em Ponta Grossa e região.
             </p>
-            <div className="mt-6 flex justify-center gap-1">
-              {Array.from({ length: 5 }).map((_, i) => (
-                <Star key={i} className="h-5 w-5 text-brand" />
-              ))}
-            </div>
-            <a
-              href="https://www.google.com/maps/search/?api=1&query=Mendex+Tech,+Rua+Santos+Dumont,+653,+Ponta+Grossa,+PR"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-8 inline-flex h-12 items-center justify-center gap-2 rounded-md border border-border px-6 text-sm font-semibold text-foreground transition hover:border-brand/50 hover:bg-brand/5"
-            >
-              <Star className="h-4 w-4 text-brand" />
-              Ver avaliações no Google
-            </a>
+          </div>
+
+
+
+          <div className="mt-14 grid gap-6 md:grid-cols-3">
+            {testimonials.map((t) => (
+              <figure key={t.name} className="flex h-full flex-col rounded-xl border border-border bg-surface/50 p-8">
+                <div className="flex gap-0.5">
+                  {Array.from({ length: 5 }).map((_, i) => (
+                    <Star key={i} className="h-3.5 w-3.5 fill-brand text-brand" />
+                  ))}
+                </div>
+                <blockquote className="mt-5 flex-1 text-sm leading-relaxed text-foreground/90">"{t.text}"</blockquote>
+                <figcaption className="mt-7 border-t border-border pt-5">
+                  <div className="text-sm font-semibold">{t.name}</div>
+                  <div className="mt-0.5 text-xs text-muted-foreground">{t.role}</div>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+          <div className="mt-10">
+            <QuietCta label="Pedir orçamento grátis" tag="whatsapp-avaliacoes" />
           </div>
         </div>
       </section>
@@ -668,7 +682,7 @@ function Landing() {
             <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
               Não encontrou o que procurava? A nossa equipe está disponível para esclarecer qualquer questão.
             </p>
-            <QuietCta className="mt-7" tag="whatsapp-faq" />
+            <QuietCta label="Pedir orçamento grátis" className="mt-7" tag="whatsapp-faq" />
           </div>
 
           <Accordion type="single" collapsible className="divide-y divide-border border-y border-border">
@@ -699,7 +713,7 @@ function Landing() {
                 É só chegar: o atendimento é sem agendamento. Fale com a nossa equipe sobre o seu equipamento
                 ou sobre o parque de máquinas da sua empresa.
               </p>
-              <QuietCta className="mt-8" tag="whatsapp-contato" />
+              <QuietCta label="Pedir orçamento grátis" className="mt-8" tag="whatsapp-contato" />
             </div>
             <div className="grid gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-2">
               <div className="bg-background p-7">
@@ -768,7 +782,7 @@ function Landing() {
             <div>
               <MendexLogo />
               <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted-foreground">
-                Assistência técnica especializada em computadores e notebooks, com laboratório próprio em
+                Empresa especializada em tecnologia para computadores e notebooks, com laboratório próprio em
                 Ponta Grossa - PR.
               </p>
             </div>
