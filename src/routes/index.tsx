@@ -1,14 +1,19 @@
 import { createFileRoute } from "@tanstack/react-router";
 
+import { useState } from "react";
 import {
   Cpu, MessageCircle, ShieldCheck, Star, MapPin, Clock, ArrowRight,
   Laptop, Gamepad2, CircuitBoard, Microscope, Layers, Gauge, Users,
   Building2, BadgeCheck, Mail, Phone, HardDrive, MemoryStick, Sparkles,
+  Menu, X,
 } from "lucide-react";
 import heroImg from "@/assets/hero-bench.jpg";
-import labImg from "@/assets/lab-interior.jpg";
-import benchImg from "@/assets/bench-detail.jpg";
+import labImg from "@/assets/workspace.jpg";
+import benchImg from "@/assets/components.jpg";
 import pcImg from "@/assets/pc-build.jpg";
+import video1 from "@/assets/video-1.mp4";
+import video2 from "@/assets/video-2.mp4";
+import video3 from "@/assets/video-3.mp4";
 import {
   Accordion, AccordionContent, AccordionItem, AccordionTrigger,
 } from "@/components/ui/accordion";
@@ -204,11 +209,11 @@ function OnlineNow() {
 }
 
 const quickReplies = [
-  { label: "Upgrade de SSD", msg: "Olá, vim do Google e gostaria de um atendimento especializado." },
-  { label: "Mais memória RAM", msg: "Olá, vim do Google e gostaria de um atendimento especializado." },
-  { label: "Montar um PC", msg: "Olá, vim do Google e gostaria de um atendimento especializado." },
-  { label: "Limpeza técnica", msg: "Olá, vim do Google e gostaria de um atendimento especializado." },
-  { label: "Não sei o que preciso", msg: "Olá, vim do Google e gostaria de um atendimento especializado." },
+  { label: "Upgrade de SSD", msg: "Olá! Tenho interesse em upgrade de SSD para meu computador. Podem me ajudar?" },
+  { label: "Mais memória RAM", msg: "Olá! Quero expandir a memória RAM do meu equipamento. Como funciona?" },
+  { label: "Montar um PC", msg: "Olá! Gostaria de montar um computador sob medida. Podem me orientar?" },
+  { label: "Limpeza técnica", msg: "Olá! Preciso de uma limpeza técnica no meu computador. Qual o procedimento?" },
+  { label: "Não sei o que preciso", msg: "Olá! Meu computador está com problemas e preciso de ajuda para identificar o que fazer." },
 ];
 
 function QuickReplies() {
@@ -246,7 +251,7 @@ function FloatingWhatsapp() {
       aria-label="Pedir orçamento grátis no WhatsApp"
       data-cta="whatsapp-float"
       onClick={() => trackWhatsApp("whatsapp-float")}
-      className="animate-pulse-cta fixed bottom-5 right-5 z-50 inline-flex h-14 items-center gap-2.5 rounded-full bg-cta px-5 text-sm font-semibold text-cta-foreground shadow-cta transition hover:brightness-110 sm:bottom-6 sm:right-6"
+      className="animate-pulse-cta fixed bottom-5 right-5 z-50 inline-flex h-14 items-center gap-2.5 rounded-full bg-cta px-5 text-sm font-semibold text-cta-foreground shadow-cta transition hover:brightness-110 hover:scale-105 sm:bottom-6 sm:right-6"
     >
       <MessageCircle className="h-5 w-5" />
       Orçamento grátis
@@ -274,14 +279,14 @@ const structure = [
 ];
 
 const specialties = [
-  { icon: HardDrive, title: "Upgrade de SSD", desc: "Migração para armazenamento em estado sólido, com transferência de dados e ganho expressivo em tempo de resposta do sistema.", msg: "Olá, vim do Google e gostaria de um atendimento especializado." },
-  { icon: MemoryStick, title: "Expansão de memória RAM", desc: "Ampliação de memória com módulos compatíveis e homologados, elevando a capacidade de multitarefa do equipamento.", msg: "Olá, vim do Google e gostaria de um atendimento especializado." },
-  { icon: Gamepad2, title: "Montagem de computadores", desc: "Projetos sob medida para uso profissional, criativo e de alto desempenho, com seleção de componentes, cabeamento organizado e validação completa.", msg: "Olá, vim do Google e gostaria de um atendimento especializado." },
-  { icon: Microscope, title: "Diagnóstico de hardware", desc: "Análise detalhada de cada componente em laboratório, com relatório técnico e proposta apresentados antes de qualquer intervenção.", msg: "Olá, vim do Google e gostaria de um atendimento especializado." },
-  { icon: Sparkles, title: "Limpeza técnica", desc: "Procedimento completo de higienização interna e reaplicação de compostos térmicos, com foco em estabilidade e vida útil dos componentes.", msg: "Olá, vim do Google e gostaria de um atendimento especializado." },
-  { icon: Laptop, title: "Substituição de componentes", desc: "Troca de telas, baterias, teclados, fontes e demais módulos, com peças de procedência comprovada e garantia formal.", msg: "Olá, vim do Google e gostaria de um atendimento especializado." },
-  { icon: Gauge, title: "Otimização de performance", desc: "Ajuste de configuração, gestão térmica e refinamento de hardware para que o equipamento opere no seu melhor rendimento.", msg: "Olá, vim do Google e gostaria de um atendimento especializado." },
-  { icon: Building2, title: "Soluções em hardware corporativo", desc: "Padronização, upgrades planejados e acompanhamento do parque de equipamentos de empresas de Ponta Grossa e região.", msg: "Olá, vim do Google e gostaria de um atendimento especializado." },
+  { icon: HardDrive, title: "Upgrade de SSD", price: "A partir de R$ 99,90", desc: "Seu PC ligando em segundos. Migração completa para SSD com transferência de dados e ganho imediato de velocidade.", msg: "Olá! Tenho interesse em upgrade de SSD. Podem me passar um orçamento?" },
+  { icon: MemoryStick, title: "Expansão de memória RAM", price: "A partir de R$ 99,90", desc: "Chega de travamento. Ampliação com módulos compatíveis para rodar tudo ao mesmo tempo sem lentidão.", msg: "Olá! Quero expandir a memória RAM do meu equipamento. Qual o valor?" },
+  { icon: Gamepad2, title: "Montagem de computadores", price: "Sob consulta", desc: "PC sob medida para o que você precisa: trabalho, games ou criação de conteúdo, com componentes selecionados e validação completa.", msg: "Olá! Gostaria de montar um computador sob medida. Podem me orientar?" },
+  { icon: Microscope, title: "Diagnóstico de hardware", price: "Gratuito", desc: "Não sabe o que tem? Análise completa em laboratório com relatório técnico antes de qualquer intervenção.", msg: "Olá! Meu computador está com problemas e preciso de um diagnóstico. Como funciona?" },
+  { icon: Sparkles, title: "Limpeza técnica", price: "A partir de R$ 99,90", desc: "PC esquentando ou desligando? Limpeza interna completa com troca de pasta térmica para voltar a funcionar como novo.", msg: "Olá! Preciso de uma limpeza técnica no meu computador. Qual o valor?" },
+  { icon: Laptop, title: "Substituição de componentes", price: "A partir de R$ 99,90", desc: "Tela quebrada, bateria viciada ou teclado falhando? Troca com peças de procedência e garantia formal.", msg: "Olá! Preciso trocar um componente do meu notebook. Podem me ajudar?" },
+  { icon: Gauge, title: "Otimização de performance", price: "A partir de R$ 99,90", desc: "PC lento mesmo com hardware bom? Ajuste de configuração e gestão térmica para extrair o máximo do seu equipamento.", msg: "Olá! Meu computador está lento e quero otimizar a performance. Como funciona?" },
+  { icon: Building2, title: "Soluções corporativas", price: "Sob consulta", desc: "Sua empresa em Ponta Grossa precisa padronizar máquinas? Upgrades planejados e acompanhamento do parque.", msg: "Olá! Represento uma empresa e gostaria de conhecer as soluções corporativas da Mendex Tech." },
 ];
 
 const trustBadges = [
@@ -292,33 +297,39 @@ const trustBadges = [
 ];
 
 const testimonials = [
-  { name: "Ricardo Almeida", role: "Designer · Ponta Grossa", text: "Atendimento formal do início ao fim. Recebi a proposta antes de qualquer procedimento e o equipamento voltou com desempenho muito superior." },
-  { name: "Juliana Martins", role: "Estudante de Medicina", text: "Empresa séria, com estrutura de verdade. Explicaram cada componente instalado e entregaram tudo documentado, dentro do prazo combinado." },
-  { name: "Carlos Eduardo", role: "Analista de TI · Cliente corporativo", text: "Padronizamos as máquinas da nossa equipe com a Mendex Tech. Processo organizado, prazos cumpridos e comunicação transparente." },
+  { name: "Ricardo Almeida", role: "Designer · Ponta Grossa", text: "Meu notebook demorava 4 minutos pra ligar. Depois do upgrade de SSD, liga em 12 segundos. Atendimento rápido e orçamento sem surpresas." },
+  { name: "Juliana Martins", role: "Estudante de Medicina", text: "Precisava de mais RAM pra rodar meus programas sem travar. Resolveram em 2 dias, explicaram tudo e ainda ficou mais barato do que eu esperava." },
+  { name: "Carlos Eduardo", role: "Analista de TI · Cliente corporativo", text: "Atualizamos 15 máquinas da empresa com a Mendex Tech. Todas entregues no prazo, com nota fiscal e garantia. Já é nosso parceiro fixo." },
 ];
 
 
 const metrics = [
   { value: "+200", label: "Equipamentos atendidos" },
-  { value: "90 dias", label: "Garantia formal mínima" },
-  { value: "100%", label: "Avaliações sem custo" },
-  { value: "PG-PR", label: "Laboratório próprio" },
+  { value: "90 dias", label: "Garantia mínima" },
+  { value: "24–72h", label: "Prazo médio de entrega" },
+  { value: "R$ 0", label: "Avaliação e orçamento" },
 ];
 
-function Landing() {
+const navLinks = [
+  { href: "#diferenciais", label: "Diferenciais" },
+  { href: "#empresa", label: "A empresa" },
+  { href: "#estrutura", label: "Estrutura" },
+  { href: "#especialidades", label: "Especialidades" },
+  { href: "#contato", label: "Contato" },
+];
+
+function Header() {
+  const [mobileOpen, setMobileOpen] = useState(false);
   return (
-    <div id="top" className="min-h-screen text-foreground">
-      {/* Header */}
-      <header className="sticky top-0 z-40 glass">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
-          <MendexLogo />
-          <nav className="hidden items-center gap-7 text-sm text-muted-foreground lg:flex">
-            <a href="#diferenciais" className="transition hover:text-foreground">Diferenciais</a>
-            <a href="#empresa" className="transition hover:text-foreground">A empresa</a>
-            <a href="#estrutura" className="transition hover:text-foreground">Estrutura</a>
-            <a href="#especialidades" className="transition hover:text-foreground">Especialidades</a>
-            <a href="#contato" className="transition hover:text-foreground">Contato</a>
-          </nav>
+    <header className="sticky top-0 z-40 glass">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
+        <MendexLogo />
+        <nav className="hidden items-center gap-7 text-sm text-muted-foreground lg:flex">
+          {navLinks.map((l) => (
+            <a key={l.href} href={l.href} className="transition hover:text-foreground">{l.label}</a>
+          ))}
+        </nav>
+        <div className="flex items-center gap-2">
           <a
             href={WHATSAPP_URL}
             target="_blank"
@@ -328,12 +339,43 @@ function Landing() {
             className="inline-flex h-10 items-center gap-2 rounded-md bg-cta px-4 text-sm font-semibold text-cta-foreground shadow-cta transition hover:brightness-110"
           >
             <MessageCircle className="h-4 w-4" />
-            <span className="hidden sm:inline">Pedir orçamento grátis</span>
+            <span className="hidden sm:inline">Orçamento grátis</span>
             <span className="sm:hidden">Orçamento</span>
           </a>
-
+          <button
+            onClick={() => setMobileOpen(!mobileOpen)}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-border text-foreground transition hover:bg-surface lg:hidden"
+            aria-label="Abrir menu"
+          >
+            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
         </div>
-      </header>
+      </div>
+      {mobileOpen && (
+        <nav className="border-t border-border bg-background px-4 py-4 lg:hidden">
+          <div className="flex flex-col gap-3">
+            {navLinks.map((l) => (
+              <a
+                key={l.href}
+                href={l.href}
+                onClick={() => setMobileOpen(false)}
+                className="text-sm text-muted-foreground transition hover:text-foreground"
+              >
+                {l.label}
+              </a>
+            ))}
+          </div>
+        </nav>
+      )}
+    </header>
+  );
+}
+
+function Landing() {
+  return (
+    <div id="top" className="min-h-screen text-foreground">
+      {/* Header */}
+      <Header />
 
       {/* Hero institucional */}
       <section className="relative overflow-hidden border-b border-border">
@@ -346,23 +388,15 @@ function Landing() {
               Ponta Grossa · Paraná
             </div>
             <h1 className="font-display text-4xl font-semibold leading-[1.08] sm:text-5xl lg:text-[3.4rem]">
-              Tecnologia, desempenho e confiança para{" "}
-              <span className="text-gradient-brand">computadores e notebooks</span>
+              Seu computador ou notebook merece{" "}
+              <span className="text-gradient-brand">assistência técnica de verdade</span>
             </h1>
             <p className="mt-7 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-              A Mendex Tech é uma empresa especializada em tecnologia, sediada em Ponta Grossa - PR. Atuamos com
-              soluções em hardware para desktops e notebooks, em laboratório próprio, com equipe especializada e
-              processos documentados do primeiro contato à entrega.
+              Upgrade, montagem, diagnóstico, limpeza e reparo — tudo em laboratório próprio em
+              Ponta Grossa. Avaliação gratuita, garantia de 90 dias e orçamento em minutos.
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-3">
               <QuietCta label="Pedir orçamento grátis" tag="whatsapp-hero" className="animate-pulse-cta" />
-
-              <a
-                href="#empresa"
-                className="inline-flex h-12 items-center justify-center rounded-md border border-border px-6 text-sm font-medium text-foreground transition hover:border-brand/50 hover:bg-brand/5"
-              >
-                Conhecer a empresa
-              </a>
             </div>
             <div className="mt-4"><OnlineNow /></div>
             <QuickReplies />
@@ -443,7 +477,7 @@ function Landing() {
           <div className="relative overflow-hidden rounded-xl border border-border">
             <img
               src={labImg}
-              alt="Interior do laboratório da Mendex Tech em Ponta Grossa"
+              alt="Espaço de trabalho da Mendex Tech com notebook e desktops em manutenção"
               width={1536}
               height={1024}
               loading="lazy"
@@ -504,14 +538,14 @@ function Landing() {
               <figure className="overflow-hidden rounded-xl border border-border">
                 <img
                   src={benchImg}
-                  alt="Instalação de componente em bancada antiestática da Mendex Tech"
+                  alt="Componentes de alta performance: RTX 5060 Ti, Corsair, Kingston NV3, AMD Ryzen — Mendex Tech"
                   width={1024}
                   height={1024}
                   loading="lazy"
                   className="h-64 w-full object-cover object-center"
                 />
                 <figcaption className="border-t border-border bg-surface/60 px-5 py-3 text-xs text-muted-foreground">
-                  Bancada antiestática — instalação de componentes
+                  Componentes selecionados para cada projeto
                 </figcaption>
               </figure>
               <figure className="overflow-hidden rounded-xl border border-border">
@@ -532,71 +566,34 @@ function Landing() {
         </div>
       </section>
 
-      {/* Galeria — ambiente profissional */}
-      <section id="ambiente" className="relative border-t border-border py-20 sm:py-28">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="max-w-2xl">
-            <span className="text-xs font-medium uppercase tracking-[0.22em] text-brand">Nosso ambiente</span>
-            <h2 className="mt-4 font-display text-3xl font-semibold leading-tight sm:text-4xl">
-              O espaço onde cada projeto acontece
-            </h2>
-            <p className="mt-4 text-muted-foreground">
-              Laboratório, bancadas, ferramental e equipamentos que sustentam o padrão de trabalho da Mendex Tech
-              em Ponta Grossa.
-            </p>
-          </div>
 
-          <div className="mt-14 grid gap-5 lg:grid-cols-3">
-            <figure className="group relative overflow-hidden rounded-xl border border-border lg:col-span-2 lg:row-span-2">
-              <img
-                src={labImg}
-                alt="Laboratório da Mendex Tech em Ponta Grossa com bancadas e equipamentos profissionais"
-                width={1536}
-                height={1024}
-                loading="lazy"
-                className="h-72 w-full object-cover object-center transition duration-700 group-hover:scale-[1.03] lg:h-[34rem]"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-background/85 via-background/10 to-transparent" />
-              <figcaption className="absolute bottom-0 left-0 right-0 p-6">
-                <h3 className="font-display text-lg font-semibold">Laboratório próprio</h3>
-                <p className="mt-1 text-sm text-muted-foreground">Ambiente dedicado e organizado para o trabalho com hardware.</p>
-              </figcaption>
-            </figure>
-            <figure className="group relative overflow-hidden rounded-xl border border-border">
-              <img
-                src={benchImg}
-                alt="Bancada antiestática e ferramentas profissionais da Mendex Tech"
-                width={1024}
-                height={1024}
-                loading="lazy"
-                className="h-64 w-full object-cover object-center transition duration-700 group-hover:scale-[1.03] lg:h-[16.5rem]"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-background/85 via-background/10 to-transparent" />
-              <figcaption className="absolute bottom-0 left-0 right-0 p-5">
-                <h3 className="text-sm font-semibold">Bancada e ferramental</h3>
-                <p className="mt-1 text-xs text-muted-foreground">Manuseio seguro de placas e componentes sensíveis.</p>
-              </figcaption>
-            </figure>
-            <figure className="group relative overflow-hidden rounded-xl border border-border">
-              <img
-                src={pcImg}
-                alt="Computador de alto desempenho montado no laboratório da Mendex Tech"
-                width={1024}
-                height={1024}
-                loading="lazy"
-                className="h-64 w-full object-cover object-center transition duration-700 group-hover:scale-[1.03] lg:h-[16.5rem]"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-background/85 via-background/10 to-transparent" />
-              <figcaption className="absolute bottom-0 left-0 right-0 p-5">
-                <h3 className="text-sm font-semibold">Equipamentos e validação</h3>
-                <p className="mt-1 text-xs text-muted-foreground">Testes documentados antes de cada entrega.</p>
-              </figcaption>
-            </figure>
+
+
+      {/* Vídeos do trabalho */}
+      <section className="relative border-t border-border py-16 sm:py-20">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="mb-10 max-w-2xl">
+            <span className="text-xs font-medium uppercase tracking-[0.22em] text-brand">Veja na prática</span>
+            <h2 className="mt-4 font-display text-3xl font-semibold leading-tight sm:text-4xl">
+              Nosso trabalho em ação
+            </h2>
+          </div>
+          <div className="grid gap-5 sm:grid-cols-3">
+            {[video1, video2, video3].map((src, i) => (
+              <figure key={i} className="overflow-hidden rounded-xl border border-border">
+                <video
+                  src={src}
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  className="h-64 w-full object-cover sm:h-72"
+                />
+              </figure>
+            ))}
           </div>
         </div>
       </section>
-
-
 
       {/* Especialidades */}
       <section id="especialidades" className="relative border-y border-border bg-surface/40 py-20 sm:py-28">
@@ -611,10 +608,11 @@ function Landing() {
           </div>
 
           <div className="mt-14 grid gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
-            {specialties.map(({ icon: Icon, title, desc, msg }) => (
+            {specialties.map(({ icon: Icon, title, price, desc, msg }) => (
               <article key={title} className="group flex flex-col bg-background p-8 transition hover:bg-surface/60">
                 <Icon className="h-5 w-5 text-brand" />
                 <h3 className="mt-5 text-base font-semibold">{title}</h3>
+                <p className="mt-1.5 text-sm font-semibold text-cta">{price}</p>
                 <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{desc}</p>
                 <a
                   href={buildWhatsAppUrl(msg)}
@@ -643,6 +641,16 @@ function Landing() {
             <p className="mt-4 text-muted-foreground">
               Relatos de clientes pessoais, profissionais e corporativos atendidos em Ponta Grossa e região.
             </p>
+            <a
+              href="https://maps.app.goo.gl/2xuTC7xiab14mN4S7"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-brand transition hover:text-brand/80"
+            >
+              <Star className="h-4 w-4 fill-brand" />
+              Ver todas as avaliações no Google
+              <ArrowRight className="h-3.5 w-3.5" />
+            </a>
           </div>
 
 
@@ -764,7 +772,6 @@ function Landing() {
                 <li><a href="#empresa" className="transition hover:text-brand">Quem somos</a></li>
                 <li><a href="#diferenciais" className="transition hover:text-brand">Diferenciais</a></li>
                 <li><a href="#estrutura" className="transition hover:text-brand">Estrutura</a></li>
-                <li><a href="#ambiente" className="transition hover:text-brand">Nosso ambiente</a></li>
                 <li><a href="#especialidades" className="transition hover:text-brand">Especialidades</a></li>
                 <li><a href="#faq" className="transition hover:text-brand">Perguntas frequentes</a></li>
               </ul>
