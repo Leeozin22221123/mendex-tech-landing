@@ -545,7 +545,7 @@ function Landing() {
                   width={1024}
                   height={1024}
                   loading="lazy"
-                  className="h-80 w-full object-cover object-top"
+                  className="h-80 w-full object-contain bg-background"
                 />
                 <figcaption className="border-t border-border bg-surface/60 px-5 py-3 text-xs text-muted-foreground">
                   Componentes selecionados para cada projeto
