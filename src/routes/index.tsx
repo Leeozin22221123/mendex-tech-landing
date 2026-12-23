@@ -23,7 +23,9 @@ import {
 
 const WHATSAPP_PHONE = "5542999609468";
 const buildWhatsAppUrl = (msg: string) => `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(msg)}`;
-const WHATSAPP_URL = buildWhatsAppUrl("Olá, vim do Google e gostaria de um atendimento especializado.");
+const WHATSAPP_GREETING = "Olá, vim do Google e gostaria de um atendimento especializado.";
+const WHATSAPP_URL = buildWhatsAppUrl(WHATSAPP_GREETING);
+const withService = (service: string) => `${WHATSAPP_GREETING} ${service}`;
 
 function PrivacyPolicyDialog() {
   return (
@@ -35,7 +37,7 @@ function PrivacyPolicyDialog() {
           <DialogDescription>Última atualização: {new Date().toLocaleDateString("pt-BR")}</DialogDescription>
         </DialogHeader>
         <div className="space-y-4 text-sm leading-relaxed text-muted-foreground">
-          <p>A Mendex Tech (CNPJ 66.781.369/0001-97), com sede em Ponta Grossa - PR, Brasil, é a controladora dos dados pessoais tratados neste site, em conformidade com a LGPD (Lei nº 13.709/2018) e com os princípios do GDPR (Regulamento UE 2016/679) quando aplicável.</p>
+          <p>A Mendex Tech (CNPJ 66.781.369/0001-97), com sede na Rua Santos Dumont, 653, Ponta Grossa - PR, Brasil, é a controladora dos dados pessoais tratados neste site, em conformidade com a LGPD (Lei nº 13.709/2018) e com os princípios do GDPR (Regulamento UE 2016/679) quando aplicável.</p>
           <p><strong className="text-foreground">Dados coletados:</strong> nome, telefone, e-mail e descrição do equipamento, informados voluntariamente por você ao entrar em contato via WhatsApp ou e-mail.</p>
           <p><strong className="text-foreground">Base legal:</strong> execução de procedimentos pré-contratuais e legítimo interesse de comunicação comercial relacionada ao contato realizado.</p>
           <p><strong className="text-foreground">Finalidade:</strong> uso exclusivo para contato comercial, elaboração de proposta e acompanhamento do atendimento.</p>
@@ -59,7 +61,7 @@ function TermsDialog() {
           <DialogDescription>Última atualização: {new Date().toLocaleDateString("pt-BR")}</DialogDescription>
         </DialogHeader>
         <div className="space-y-4 text-sm leading-relaxed text-muted-foreground">
-          <p><strong className="text-foreground">Identificação:</strong> Mendex Tech, CNPJ 66.781.369/0001-97, sediada em Ponta Grossa - PR, Brasil. Contato: <a href="mailto:contato@mendextech.com.br" className="text-brand underline">contato@mendextech.com.br</a> · WhatsApp +55 42 99960-9468.</p>
+          <p><strong className="text-foreground">Identificação:</strong> Mendex Tech, CNPJ 66.781.369/0001-97, sediada na Rua Santos Dumont, 653, Ponta Grossa - PR, Brasil. Contato: <a href="mailto:contato@mendextech.com.br" className="text-brand underline">contato@mendextech.com.br</a> · WhatsApp +55 42 99960-9468.</p>
           <p><strong className="text-foreground">Especialidades:</strong> montagem de computadores sob medida, upgrade de hardware (armazenamento e memória), instalação e substituição de componentes e otimização de desempenho em desktops e notebooks.</p>
           <p><strong className="text-foreground">Proposta comercial:</strong> a avaliação técnica é gratuita e sem compromisso. Nenhum procedimento é executado sem aprovação prévia da proposta pelo cliente.</p>
           <p><strong className="text-foreground">Preços e pagamento:</strong> todos os valores são informados em Reais (BRL) antes da execução. Pagamento via Pix, cartão ou dinheiro, conforme combinado no atendimento.</p>
@@ -75,7 +77,7 @@ function TermsDialog() {
 const faqs = [
   { q: "Como solicito um orçamento?", a: "Basta entrar em contato pelo WhatsApp ou e-mail descrevendo o seu equipamento e o objetivo desejado. A nossa equipe retorna com uma proposta detalhada, sem custo e sem compromisso." },
   { q: "A avaliação técnica tem algum custo?", a: "Não. A avaliação do equipamento e a apresentação da proposta são gratuitas. Nenhum procedimento é iniciado sem a sua aprovação prévia." },
-  { q: "Onde a Mendex Tech está localizada?", a: "Somos uma empresa local, com laboratório próprio em Ponta Grossa - PR. O atendimento presencial acontece mediante agendamento prévio, garantindo tempo dedicado a cada equipamento." },
+  { q: "Onde a Mendex Tech está localizada?", a: "Estamos na Rua Santos Dumont, 653, em Ponta Grossa - PR, com laboratório próprio. O atendimento é sem agendamento: é só chegar e conversar com a nossa equipe sobre o seu equipamento." },
   { q: "Qual é a garantia oferecida?", a: "Todos os componentes instalados e serviços executados contam com garantia formal de no mínimo 90 dias, com registro documentado do atendimento." },
   { q: "Qual é o prazo de entrega?", a: "A maior parte dos projetos de upgrade, montagem e otimização é concluída entre 24 e 72 horas, conforme a disponibilidade dos componentes. O prazo é sempre informado na proposta." },
   { q: "Quais equipamentos a empresa atende?", a: "Atuamos com desktops e notebooks de uso pessoal, profissional e corporativo, incluindo estações de trabalho e computadores de alto desempenho." },
@@ -91,20 +93,20 @@ const localBusinessSchema = {
   description:
     "Empresa especializada em tecnologia para computadores e notebooks em Ponta Grossa - PR. Upgrade de SSD, expansão de memória RAM, montagem de computadores, diagnóstico de hardware e otimização de performance.",
   url: SITE_URL,
-  telephone: "+554299609468",
+  telephone: "+5542999609468",
   email: "contato@mendextech.com.br",
   image: `${SITE_URL}/og-image.jpg`,
   priceRange: "$$",
   address: {
     "@type": "PostalAddress",
+    streetAddress: "Rua Santos Dumont, 653",
     addressLocality: "Ponta Grossa",
     addressRegion: "PR",
     addressCountry: "BR",
   },
   areaServed: { "@type": "City", name: "Ponta Grossa" },
   openingHoursSpecification: [
-    { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "09:00", closes: "23:00" },
-    { "@type": "OpeningHoursSpecification", dayOfWeek: ["Saturday", "Sunday"], opens: "10:00", closes: "18:00" },
+    { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "09:00", closes: "17:00" },
   ],
   makesOffer: [
     "Upgrade de SSD", "Expansão de Memória RAM", "Montagem de Computadores",
@@ -261,7 +263,7 @@ function FloatingWhatsapp() {
 
 
 const pillars = [
-  { icon: MapPin, title: "Atendimento em Ponta Grossa", desc: "Empresa local, com CNPJ ativo e endereço fixo em Ponta Grossa - PR. Atendimento presencial mediante agendamento." },
+  { icon: MapPin, title: "Atendimento em Ponta Grossa", desc: "Empresa local, com CNPJ ativo e endereço fixo em Ponta Grossa - PR. É só chegar: não é preciso agendar para falar com a equipe." },
   { icon: Microscope, title: "Laboratório próprio", desc: "Ambiente dedicado ao trabalho com hardware, com bancadas antiestáticas e controle de processo em cada etapa." },
   { icon: Gauge, title: "Equipamentos profissionais", desc: "Instrumentação adequada para medição, testes de estabilidade e validação de desempenho antes da entrega." },
   { icon: Users, title: "Equipe especializada", desc: "Profissionais dedicados exclusivamente a soluções em hardware, com metodologia padronizada e registro técnico." },
@@ -716,8 +718,8 @@ function Landing() {
                 Fale com a Mendex Tech
               </h2>
               <p className="mt-5 text-base leading-relaxed text-muted-foreground">
-                Atendimento presencial mediante agendamento prévio. Entre em contato para conversar com a nossa
-                equipe sobre o seu equipamento ou sobre o parque de máquinas da sua empresa.
+                É só chegar: o atendimento é sem agendamento. Fale com a nossa equipe sobre o seu equipamento
+                ou sobre o parque de máquinas da sua empresa.
               </p>
               <QuietCta label="Pedir orçamento grátis" className="mt-8" tag="whatsapp-contato" />
             </div>
@@ -731,8 +733,8 @@ function Landing() {
               <div className="bg-background p-7">
                 <MapPin className="h-4.5 w-4.5 text-brand" />
                 <p className="mt-4 text-xs font-medium uppercase tracking-wide text-muted-foreground">Endereço</p>
-                <p className="mt-1.5 text-sm font-semibold">Ponta Grossa - PR</p>
-                <p className="mt-1 text-xs text-muted-foreground">Atendimento com agendamento prévio</p>
+                <p className="mt-1.5 text-sm font-semibold">Rua Santos Dumont, 653</p>
+                <p className="mt-1 text-xs text-muted-foreground">Ponta Grossa - PR · é só chegar, sem agendamento</p>
               </div>
               <div className="bg-background p-7">
                 <Phone className="h-4.5 w-4.5 text-brand" />
@@ -740,7 +742,7 @@ function Landing() {
                 <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" data-cta="whatsapp-card" className="mt-1.5 block text-sm font-semibold transition hover:text-brand">
                   +55 42 99960-9468
                 </a>
-                <p className="mt-1 text-xs text-muted-foreground">Seg–Sex 09h–23h · Sáb–Dom 10h–18h</p>
+                <p className="mt-1 text-xs text-muted-foreground">Segunda a sexta · 09h às 17h</p>
               </div>
               <div className="bg-background p-7">
                 <Mail className="h-4.5 w-4.5 text-brand" />
@@ -752,12 +754,38 @@ function Landing() {
               </div>
             </div>
           </div>
+
+          <div className="mt-12">
+            <h3 className="mb-4 text-center text-lg font-semibold">Onde estamos</h3>
+            <div className="relative overflow-hidden rounded-xl border border-border">
+              <iframe
+                title="Mapa da localização da Mendex Tech - Rua Santos Dumont, 653, Ponta Grossa - PR"
+                src="https://maps.google.com/maps?q=Rua+Santos+Dumont,+653,+Ponta+Grossa,+PR&z=17&output=embed"
+                width="100%"
+                height="320"
+                style={{ border: 0 }}
+                allowFullScreen
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                className="block bg-surface"
+              />
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=Rua+Santos+Dumont,+653,+Ponta+Grossa,+PR"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-cta="maps-link"
+                className="absolute bottom-3 right-3 rounded-lg border border-border bg-surface px-3 py-1.5 text-xs font-semibold text-foreground shadow-card transition hover:bg-surface-elevated"
+              >
+                Ver no Google Maps
+              </a>
+            </div>
+          </div>
         </div>
       </section>
 
       {/* Rodapé */}
       <footer className="border-t border-border bg-surface/50">
-        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+        <div className="mx-auto max-w-6xl px-4 pt-14 pb-32 sm:px-6 sm:pb-28">
           <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
             <div>
               <MendexLogo />
@@ -779,7 +807,7 @@ function Landing() {
             <div>
               <p className="text-xs font-medium uppercase tracking-[0.18em] text-foreground">Contato</p>
               <ul className="mt-4 space-y-2.5 text-sm text-muted-foreground">
-                <li className="flex items-start gap-2"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand" /> Ponta Grossa - PR, Brasil</li>
+                <li className="flex items-start gap-2"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand" /> Rua Santos Dumont, 653<br />Ponta Grossa - PR, Brasil</li>
                 <li className="flex items-start gap-2">
                   <MessageCircle className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
                   <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" data-cta="whatsapp-footer" className="transition hover:text-brand">+55 42 99960-9468</a>
@@ -793,9 +821,8 @@ function Landing() {
             <div>
               <p className="text-xs font-medium uppercase tracking-[0.18em] text-foreground">Horário de funcionamento</p>
               <ul className="mt-4 space-y-2.5 text-sm text-muted-foreground">
-                <li className="flex items-start gap-2"><Clock className="mt-0.5 h-4 w-4 shrink-0 text-brand" /> Segunda a sexta · 09h às 23h</li>
-                <li className="flex items-start gap-2"><Clock className="mt-0.5 h-4 w-4 shrink-0 text-brand" /> Sábado e domingo · 10h às 18h</li>
-                <li className="text-xs">Atendimento presencial mediante agendamento.</li>
+                <li className="flex items-start gap-2"><Clock className="mt-0.5 h-4 w-4 shrink-0 text-brand" /> Segunda a sexta · 09h às 17h</li>
+                <li className="text-xs">Atendimento sem agendamento — é só chegar.</li>
               </ul>
             </div>
           </div>
