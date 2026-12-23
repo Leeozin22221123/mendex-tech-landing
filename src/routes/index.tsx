@@ -11,6 +11,7 @@ import heroImg from "@/assets/hero-bench.jpg";
 import labImg from "@/assets/workspace.jpg";
 import benchImg from "@/assets/components.jpg";
 import pcImg from "@/assets/pc-build.jpg";
+import montagemVideo from "@/assets/montagem.mp4";
 import video1 from "@/assets/video-1.mp4";
 import video2 from "@/assets/video-2.mp4";
 import video3 from "@/assets/video-3.mp4";
@@ -544,20 +545,20 @@ function Landing() {
                   width={1024}
                   height={1024}
                   loading="lazy"
-                  className="h-64 w-full object-cover object-center"
+                  className="h-80 w-full object-cover object-top"
                 />
                 <figcaption className="border-t border-border bg-surface/60 px-5 py-3 text-xs text-muted-foreground">
                   Componentes selecionados para cada projeto
                 </figcaption>
               </figure>
               <figure className="overflow-hidden rounded-xl border border-border">
-                <img
-                  src={pcImg}
-                  alt="Computador de alto desempenho montado pela Mendex Tech"
-                  width={1024}
-                  height={1024}
-                  loading="lazy"
-                  className="h-64 w-full object-cover object-center"
+                <video
+                  src={montagemVideo}
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  className="h-80 w-full object-cover object-center"
                 />
                 <figcaption className="border-t border-border bg-surface/60 px-5 py-3 text-xs text-muted-foreground">
                   Projeto de montagem — validação final
